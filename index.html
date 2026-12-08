@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Atividade 1</title>
+    <title>Atividade 2</title>
     <style>
         body {
             font-family: Arial;
@@ -19,22 +19,60 @@
             margin: 5px 0;
             width: 300px;
         }
+
+        li button {
+            float: right;
+        }
     </style>
 </head>
 <body>
     <h1>Coisas que eu gosto</h1>
 
-    <ul>
-        <li>Pizza</li>
-        <li>Praia</li>
-        <li>Música</li>
-        <li>Filmes</li>
-        <li>Viajar</li>
-        <li>Futebol</li>
-        <li>Chocolate</li>
-        <li>Videogame</li>
-        <li>Cachorros</li>
-        <li>Açaí</li>
+    <input type="text" id="busca" placeholder="Buscar..." onkeyup="buscar()">
+    <br><br>
+    <input type="text" id="novo" placeholder="Novo item">
+    <button onclick="adicionar()">Adicionar</button>
+
+    <ul id="lista">
+        <li>Pizza <button onclick="remover(this)">Remover</button></li>
+        <li>Praia <button onclick="remover(this)">Remover</button></li>
+        <li>Música <button onclick="remover(this)">Remover</button></li>
+        <li>Filmes <button onclick="remover(this)">Remover</button></li>
+        <li>Viajar <button onclick="remover(this)">Remover</button></li>
+        <li>Futebol <button onclick="remover(this)">Remover</button></li>
+        <li>Chocolate <button onclick="remover(this)">Remover</button></li>
+        <li>Videogame <button onclick="remover(this)">Remover</button></li>
+        <li>Cachorros <button onclick="remover(this)">Remover</button></li>
+        <li>Açaí <button onclick="remover(this)">Remover</button></li>
     </ul>
+
+    <script>
+        function adicionar() {
+            var texto = document.getElementById("novo").value;
+            if (texto == "") return;
+
+            var li = document.createElement("li");
+            li.innerHTML = texto + ' <button onclick="remover(this)">Remover</button>';
+            document.getElementById("lista").appendChild(li);
+            document.getElementById("novo").value = "";
+        }
+
+        function remover(botao) {
+            botao.parentElement.remove();
+        }
+
+        function buscar() {
+            var termo = document.getElementById("busca").value.toLowerCase();
+            var itens = document.getElementsByTagName("li");
+
+            for (var i = 0; i < itens.length; i++) {
+                if (itens[i].firstChild.textContent.toLowerCase().includes(termo)) {
+                    itens[i].style.display = "";
+                } else {
+                    itens[i].style.display = "none";
+                }
+            }
+        }
+    </script>
 </body>
 </html>
